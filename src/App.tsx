@@ -1,18 +1,22 @@
 import { Component } from "react";
-import { GET_CHARACTER } from "../src/apollo/queries";
+import { GET_CHARACTER, type Character } from "./apollo/queries";
 import Layout from "./components/layout/components";
 import CharacterGenerator from "./views/character-generator";
 import History from "./views/history";
-import withApollo from "./apollo/withApollo";
-class App extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      character: null,
-      history: [],
-      loadingCharacter: false
-    };
-  }
+import withApollo, { type WithApolloProps } from "./apollo/withApollo";
+
+interface AppState {
+  character: Character | null;
+  history: Character[];
+  loadingCharacter: boolean;
+}
+
+class App extends Component<WithApolloProps, AppState> {
+  state: AppState = {
+    character: null,
+    history: [],
+    loadingCharacter: false
+  };
 
   requestCharacter = async () => {
     this.setState({ loadingCharacter: true });
@@ -32,7 +36,7 @@ class App extends Component {
     this.setState({ loadingCharacter: false });
   };
 
-  selectCharacter = (id) => {
+  selectCharacter = (id: number) => {
     const { history } = this.state;
 
     this.setState({

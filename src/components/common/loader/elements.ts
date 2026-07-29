@@ -1,5 +1,11 @@
 import styled, { keyframes } from "styled-components";
 
+export interface LoaderContainerProps {
+  size?: number | string;
+  alignSelf?: string;
+  marginT?: number;
+}
+
 const ldsRing = keyframes`
   0% {
     transform: rotate(0deg);
@@ -9,7 +15,7 @@ const ldsRing = keyframes`
   }
 `;
 
-const LoaderContainer = styled.div`
+const LoaderContainer = styled.div<LoaderContainerProps>`
   display: inline-block;
   position: relative;
   width: ${(props) => (props.size ? `${props.size}px` : "35px")};

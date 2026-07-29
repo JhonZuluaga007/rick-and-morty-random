@@ -8,7 +8,12 @@ import client from "./apollo/client";
 import { ThemeProvider } from "styled-components";
 import theme from "./theme";
 
-const root = ReactDOM.createRoot(document.getElementById("root"));
+const rootElement = document.getElementById("root");
+if (!rootElement) {
+  throw new Error("Root element not found");
+}
+
+const root = ReactDOM.createRoot(rootElement);
 
 root.render(
   <React.StrictMode>

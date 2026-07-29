@@ -1,6 +1,13 @@
 import styled from "styled-components";
 
-const Card = styled.div`
+export interface CardProps {
+  marginT?: number | string;
+  marginL?: number | string;
+  marginR?: number | string;
+  marginB?: number | string;
+}
+
+const Card = styled.div<CardProps>`
   position: relative;
   display: flex;
   flex-direction: column;

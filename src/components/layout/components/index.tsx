@@ -1,7 +1,12 @@
+import type { ReactNode } from "react";
 import { Main } from "./elements";
 import Navbar from "./navbar";
 
-const Layout = ({ children }) => (
+export interface LayoutProps {
+  children: ReactNode;
+}
+
+const Layout = ({ children }: LayoutProps) => (
   <>
     <Navbar />
     <Main>{children}</Main>
