@@ -11,7 +11,11 @@ const DataContainer = styled.div`
   `}
 `;
 
-const Column = styled.div`
+export interface ColumnProps {
+  basis?: number | string;
+}
+
+const Column = styled.div<ColumnProps>`
   display: flex;
   flex-direction: column;
   flex-basis: ${(props) => props.basis}%;

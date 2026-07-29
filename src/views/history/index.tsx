@@ -1,7 +1,13 @@
 import Button from "../../components/common/button";
 import { Card, CardBody, CharacterImage, Title } from "./elements";
+import type { Character } from "../../apollo/queries";
 
-const History = ({ history, selectCharacter }) => (
+export interface HistoryProps {
+  history: Character[];
+  selectCharacter: (id: number) => void;
+}
+
+const History = ({ history, selectCharacter }: HistoryProps) => (
   <>
     <Title>History</Title>
     {history.map((character, index) => (

@@ -1,6 +1,22 @@
 import styled from "styled-components";
+import theme from "../../../theme";
 
-const Button = styled.button`
+type ThemeColor = keyof (typeof theme)["color"];
+
+export interface ButtonProps {
+  textNormal?: boolean;
+  size?: "small" | "large";
+  marginT?: number | string;
+  marginL?: number | string;
+  marginR?: number | string;
+  marginB?: number | string;
+  fullWidth?: boolean;
+  variant?: "outlined" | "soft" | "link";
+  color?: ThemeColor;
+  alignSelf?: string;
+}
+
+const Button = styled.button<ButtonProps>`
   border-radius: 5px;
   cursor: pointer;
   font-weight: 600;

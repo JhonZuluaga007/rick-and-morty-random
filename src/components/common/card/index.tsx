@@ -7,7 +7,12 @@ import {
   HeaderTitle
 } from "./elements";
 
-const CardHeader = ({ title, subtitle }) => (
+export interface CardHeaderProps {
+  title?: string;
+  subtitle?: string;
+}
+
+const CardHeader = ({ title, subtitle }: CardHeaderProps) => (
   <CardHeaderContainer>
     {title && <HeaderTitle>{title}</HeaderTitle>}
     {subtitle && <HeaderSubtitle>{subtitle}</HeaderSubtitle>}

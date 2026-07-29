@@ -10,8 +10,19 @@ import {
 } from "./elements";
 import Loader from "../../components/common/loader";
 import { Card, CardBody, CardHeader } from "../../components/common/card";
+import type { Character } from "../../apollo/queries";
 
-const CharacterGenerator = ({ requestCharacter, character, loading }) => (
+export interface CharacterGeneratorProps {
+  requestCharacter: () => void;
+  character: Character | null;
+  loading: boolean;
+}
+
+const CharacterGenerator = ({
+  requestCharacter,
+  character,
+  loading
+}: CharacterGeneratorProps) => (
   <Container>
     <DataContainer>
       {character ? (
