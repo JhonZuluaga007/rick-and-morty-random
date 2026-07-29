@@ -10,14 +10,14 @@ const Button = styled.button`
   justify-content: center;
   font-size: 12px;
   width: max-content;
-  text-transform: ${props => (props.textNormal ? "initial" : "uppercase")};
+  text-transform: ${(props) => (props.textNormal ? "initial" : "uppercase")};
   letter-spacing: 1px;
 
   &:focus {
     outline: none;
   }
 
-  ${props => {
+  ${(props) => {
     switch (props.size) {
       case "small":
         return `padding: .425rem .5rem`;
@@ -27,37 +27,37 @@ const Button = styled.button`
         return `padding: .625rem 1.25rem`;
     }
   }};
-  ${props =>
+  ${(props) =>
     props.marginT &&
     `
       margin-top: ${props.marginT}px;
     `};
-  ${props =>
+  ${(props) =>
     props.marginL &&
     `
       margin-left: ${props.marginL}px;
     `};
-  ${props =>
+  ${(props) =>
     props.marginR &&
     `
       margin-right: ${props.marginR}px;
     `};
-  ${props =>
+  ${(props) =>
     props.marginB &&
     `
       margin-bottom: ${props.marginB}px;
     `};
-  ${props =>
+  ${(props) =>
     props.disabled &&
     `
       cursor: initial;
     `};
-  ${props =>
+  ${(props) =>
     props.fullWidth &&
     `
         width: 100%;
     `};
-  ${props => {
+  ${(props) => {
     switch (props.variant) {
       case "outlined":
         return `border: 1px solid ${
@@ -105,14 +105,14 @@ const Button = styled.button`
                     }`;
     }
   }};
-  ${props =>
+  ${(props) =>
     props.disabled &&
     `
         color: ${props.theme.grey.dark};
         background: ${props.theme.grey.veryLightGrey};
     `};
 
-  ${props =>
+  ${(props) =>
     props.alignSelf &&
     `
 			align-self: ${props.alignSelf};

@@ -6,7 +6,7 @@ const Container = styled.div``;
 const DataContainer = styled.div`
   display: flex;
 
-  ${props => props.theme.media.tablet`
+  ${(props) => props.theme.media.tablet`
     flex-direction: column;
   `}
 `;
@@ -14,21 +14,21 @@ const DataContainer = styled.div`
 const Column = styled.div`
   display: flex;
   flex-direction: column;
-  flex-basis: ${props => props.basis}%;
+  flex-basis: ${(props) => props.basis}%;
   margin-right: 20px;
 
   &:last-child {
     border-bottom: none;
   }
 
-  ${props => props.theme.media.tablet`
+  ${(props) => props.theme.media.tablet`
     margin: 0 !important;
   `}
 `;
 
 const Button = styled(CommonButton)`
   margin-left: auto;
-  ${props => props.theme.media.tablet`
+  ${(props) => props.theme.media.tablet`
     width: 100%;
   `}
 `;
@@ -48,7 +48,7 @@ const Field = styled.div`
 `;
 
 const Divider = styled.hr`
-  border: 0.5px solid ${props => props.theme.grey.veryLightGrey};
+  border: 0.5px solid ${(props) => props.theme.grey.veryLightGrey};
 `;
 
 const EmptyContainer = styled.div`

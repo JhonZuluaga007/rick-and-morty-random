@@ -1,16 +1,19 @@
-import { css } from 'styled-components';
+import { css } from "styled-components";
 
 const sizes = {
-	desktop: 992,
-	tablet: 768,
-	phone: 576,
+  desktop: 992,
+  tablet: 768,
+  phone: 576
 };
 
 const media = Object.keys(sizes).reduce((acc, label) => {
-	acc[label] = (...args) => css`@media (max-width: ${sizes[label] / 16}em) {${css(...args)};}`;
+  acc[label] = (...args) => css`
+    @media (max-width: ${sizes[label] / 16}em) {
+      ${css(...args)};
+    }
+  `;
 
-	return acc;
+  return acc;
 }, {});
 
 export default media;
-
