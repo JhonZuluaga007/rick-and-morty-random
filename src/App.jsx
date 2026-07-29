@@ -3,7 +3,7 @@ import { GET_CHARACTER } from "../src/apollo/queries"
 import Layout from "./components/layout/components";
 import CharacterGenerator from "./views/character-generator";
 import History from "./views/history";
-import { withApollo } from "@apollo/react-hoc";
+import withApollo from "./apollo/withApollo";
 class App extends Component {
   constructor(props) {
     super(props);
