@@ -1,5 +1,11 @@
-import React from "react";
-import { Card, CardHeaderContainer, HeaderSubtitle, CardBody, CardFooter, HeaderTitle } from "./elements";
+import {
+  Card,
+  CardHeaderContainer,
+  HeaderSubtitle,
+  CardBody,
+  CardFooter,
+  HeaderTitle
+} from "./elements";
 
 const CardHeader = ({ title, subtitle }) => (
   <CardHeaderContainer>

@@ -6,7 +6,7 @@ const Main = styled.main`
   display: flex;
   flex-direction: column;
 
-  ${props => props.theme.media.tablet`
+  ${(props) => props.theme.media.tablet`
     padding: 10px 40px;
   `}
 `;

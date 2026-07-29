@@ -8,7 +8,7 @@ const Container = styled.nav`
   left: 0;
   display: flex;
   z-index: 200;
-  background-color: ${props => props.theme.color.default};
+  background-color: ${(props) => props.theme.color.default};
 `;
 
 const Content = styled.div`
@@ -19,11 +19,11 @@ const Content = styled.div`
   background-position-y: 0px;
   width: 100%;
 
-  ${props => props.theme.media.desktop`
+  ${(props) => props.theme.media.desktop`
       padding: 0 60px;    
   `};
 
-  ${props => props.theme.media.tablet`
+  ${(props) => props.theme.media.tablet`
       padding: 0 30px;    
   `};
 `;

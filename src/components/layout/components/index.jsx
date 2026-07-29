@@ -1,7 +1,5 @@
-import React from "react";
 import { Main } from "./elements";
 import Navbar from "./navbar";
-
 
 const Layout = ({ children }) => (
   <>

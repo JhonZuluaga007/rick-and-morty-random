@@ -5,47 +5,47 @@ const Card = styled.div`
   display: flex;
   flex-direction: column;
   background-color: #fff;
-  box-shadow: ${props => props.theme.shadow};
+  box-shadow: ${(props) => props.theme.shadow};
   transition: 0.5s all;
-  border-radius: ${props => props.theme.radius};
-  
-  ${props => props.theme.media.tablet`
+  border-radius: ${(props) => props.theme.radius};
+
+  ${(props) => props.theme.media.tablet`
     margin: 20px 0;
     margin-bottom: 20px;
   `}
 
-  ${props =>
+  ${(props) =>
     props.marginT &&
     `
     margin-top: ${props.marginT}px;
   `}
 
-  ${props =>
+  ${(props) =>
     props.marginL &&
     `
     margin-left: ${props.marginL}px;
   `}
 
-  ${props =>
+  ${(props) =>
     props.marginR &&
     `
     margin-right: ${props.marginR}px;
   `}
 
-  ${props =>
+  ${(props) =>
     props.marginB &&
     `
     margin-bottom: ${props.marginB}px;
   `}
 
   &:hover {
-    box-shadow: ${props => props.theme.shadowHover};
+    box-shadow: ${(props) => props.theme.shadowHover};
     transition: 0.5s all;
   }
 `;
 
 const CardHeaderContainer = styled.div`
-  border-bottom: 1px solid ${props => props.theme.grey.veryLightGrey};
+  border-bottom: 1px solid ${(props) => props.theme.grey.veryLightGrey};
   padding: 0.75rem 1.25rem;
   border-top-left-radius: 5px;
   border-top-right-radius: 5px;
@@ -56,7 +56,7 @@ const HeaderTitle = styled.h5`
   font-size: 20px;
   font-weight: 600;
   margin: 10px 0;
-  color: ${props => props.theme.color.default};
+  color: ${(props) => props.theme.color.default};
 `;
 
 const HeaderSubtitle = styled.h6`
@@ -64,7 +64,7 @@ const HeaderSubtitle = styled.h6`
   text-transform: uppercase;
   margin: 4px 0;
   font-weight: 600;
-  color: ${props => props.theme.grey.lightDark};
+  color: ${(props) => props.theme.grey.lightDark};
 `;
 
 const CardBody = styled.div`

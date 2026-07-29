@@ -1,5 +1,5 @@
-import React, { Component } from "react";
-import { GET_CHARACTER } from "../src/apollo/queries"
+import { Component } from "react";
+import { GET_CHARACTER } from "../src/apollo/queries";
 import Layout from "./components/layout/components";
 import CharacterGenerator from "./views/character-generator";
 import History from "./views/history";
@@ -32,7 +32,7 @@ class App extends Component {
     this.setState({ loadingCharacter: false });
   };
 
-  selectCharacter = id => {
+  selectCharacter = (id) => {
     const { history } = this.state;
 
     this.setState({
