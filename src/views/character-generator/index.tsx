@@ -1,3 +1,4 @@
+import type { ApolloError } from "@apollo/client";
 import {
   Container,
   DataContainer,
@@ -6,7 +7,8 @@ import {
   CharacterImage,
   Field,
   Divider,
-  EmptyContainer
+  EmptyContainer,
+  ErrorMessage
 } from "./elements";
 import Loader from "../../components/common/loader";
 import { Card, CardBody, CardHeader } from "../../components/common/card";
@@ -16,14 +18,19 @@ export interface CharacterGeneratorProps {
   requestCharacter: () => void;
   character: Character | null;
   loading: boolean;
+  error?: ApolloError;
 }
 
 const CharacterGenerator = ({
   requestCharacter,
   character,
-  loading
+  loading,
+  error
 }: CharacterGeneratorProps) => (
   <Container>
+    {error && (
+      <ErrorMessage>Failed to load character: {error.message}</ErrorMessage>
+    )}
     <DataContainer>
       {character ? (
         <>
@@ -59,12 +66,12 @@ const CharacterGenerator = ({
                 <Divider />
                 <Field>
                   <span>Origin:</span>
-                  {character.origin.name || "unknown"}
+                  {character.origin?.name || "unknown"}
                 </Field>
                 <Divider />
                 <Field>
                   <span>Location:</span>
-                  {character.location.name || "unknown"}
+                  {character.location?.name || "unknown"}
                 </Field>
                 <Divider />
                 <Field>
