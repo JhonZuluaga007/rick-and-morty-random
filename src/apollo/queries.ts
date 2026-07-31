@@ -7,8 +7,8 @@ export interface Character {
   species: string;
   type: string;
   gender: string;
-  origin: { name: string };
-  location: { name: string };
+  origin: { name: string } | null;
+  location: { name: string } | null;
   image: string;
   episode: { name: string }[];
   created: string;

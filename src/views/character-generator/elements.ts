@@ -63,6 +63,12 @@ const EmptyContainer = styled.div`
   justify-content: center;
 `;
 
+const ErrorMessage = styled.div`
+  width: 100%;
+  color: ${(props) => props.theme.color.danger};
+  text-align: center;
+`;
+
 export {
   Container,
   DataContainer,
@@ -71,5 +77,6 @@ export {
   CharacterImage,
   Field,
   Divider,
-  EmptyContainer
+  EmptyContainer,
+  ErrorMessage
 };
