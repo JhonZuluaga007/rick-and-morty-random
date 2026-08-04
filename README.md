@@ -1,70 +1,86 @@
-# Getting Started with Create React App
+# Rick and Morty Random Character Generator
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+[![CI](https://github.com/JhonZuluaga007/rick-and-morty-random/actions/workflows/ci.yml/badge.svg)](https://github.com/JhonZuluaga007/rick-and-morty-random/actions/workflows/ci.yml)
 
-## Available Scripts
+A small single-page app that fetches a random character from the [Rick and Morty GraphQL API](https://rickandmortyapi.com/) and displays it, keeping a session history of every character you've generated so you can jump back to a previous one.
 
-In the project directory, you can run:
+## Tech stack
 
-### `npm start`
+- [React 18](https://react.dev/) with function components and hooks
+- [TypeScript](https://www.typescriptlang.org/) (strict mode)
+- [Vite](https://vitejs.dev/) as the build tool and dev server
+- [Apollo Client](https://www.apollographql.com/docs/react/) for the GraphQL request (`useLazyQuery`)
+- [styled-components](https://styled-components.com/) for styling
+- [Vitest](https://vitest.dev/) + [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for testing
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Requirements
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Node.js 22 (pinned in [`.nvmrc`](./.nvmrc); run `nvm use` to switch automatically if you use [nvm](https://github.com/nvm-sh/nvm))
+- npm (bundled with Node)
 
-### `npm test`
+## Getting started
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+git clone git@github.com:JhonZuluaga007/rick-and-morty-random.git
+cd rick-and-morty-random
+nvm use
+npm install
+cp .env.example .env
+npm run dev
+```
 
-### `npm run build`
+The dev server starts on the port Vite prints in the terminal (defaults to `http://localhost:5173`).
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Environment variables
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Copy `.env.example` to `.env` and adjust if needed:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Variable       | Description                         | Example                               |
+| -------------- | ----------------------------------- | ------------------------------------- |
+| `VITE_API_URL` | Rick and Morty GraphQL API endpoint | `https://rickandmortyapi.com/graphql` |
 
-### `npm run eject`
+The app fails fast at startup with a clear error if `VITE_API_URL` is missing (see `src/apollo/client.ts`).
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Available scripts
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+| Script                  | Description                                                                            |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| `npm run dev`           | Start the Vite dev server with hot reload                                              |
+| `npm run build`         | Bundle a production build to `dist/` (does not type-check; run `typecheck` separately) |
+| `npm run preview`       | Serve the production build locally                                                     |
+| `npm run lint`          | Run ESLint over the whole project                                                      |
+| `npm run typecheck`     | Run `tsc --noEmit` to check types without emitting output                              |
+| `npm run test`          | Run the Vitest suite once                                                              |
+| `npm run test:watch`    | Run the Vitest suite in watch mode                                                     |
+| `npm run test:coverage` | Run the suite once and print a coverage report                                         |
+| `npm run format`        | Format the codebase with Prettier                                                      |
+| `npm run format:check`  | Check formatting without writing changes                                               |
+| `npm run deploy`        | Build and publish `dist/` to GitHub Pages via `gh-pages`                               |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Project structure
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Production code lives entirely under `src/`; all tests live under a separate top-level `tests/` directory that mirrors `src/`'s folder structure 1:1.
 
-## Learn More
+```
+src/
+├── apollo/         GraphQL client and query definitions
+├── App/            Root component and its useRandomCharacter hook
+├── components/     Shared, reusable UI components
+├── views/          Feature views (character generator, history)
+└── theme/          styled-components theme
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+tests/
+└── ...             Same structure as src/, one *.test.{ts,tsx} per source file
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Testing
 
-### Code Splitting
+The suite uses Vitest with jsdom and React Testing Library, plus Apollo's `MockedProvider` to simulate GraphQL responses (both success and error) without hitting the real API. Run `npm run test:coverage` for a full run with a coverage report.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Continuous integration
 
-### Analyzing the Bundle Size
+Every pull request and push to `main` runs lint, format check, typecheck, build, and the test suite with coverage — see [`.github/workflows/ci.yml`](./.github/workflows/ci.yml).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Deployment
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The app is deployed to GitHub Pages from the `dist/` folder. `npm run deploy` builds the project (`predeploy`) and publishes it with [`gh-pages`](https://github.com/tschaub/gh-pages). The `homepage` field in `package.json` controls the published URL and the `base` path Vite builds against.
