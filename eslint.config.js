@@ -43,7 +43,7 @@ export default tseslint.config(
   {
     files: ["**/*.test.{js,jsx,ts,tsx}"],
     languageOptions: {
-      globals: { ...globals.jest }
+      globals: { ...globals.vitest }
     }
   },
   eslintConfigPrettier

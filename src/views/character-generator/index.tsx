@@ -76,7 +76,7 @@ const CharacterGenerator = ({
                 <Divider />
                 <Field>
                   <span>Created at:</span>
-                  {new Date(character.created).toDateString() || "unknown"}
+                  {new Date(character.created).toDateString()}
                 </Field>
               </CardBody>
             </Card>
