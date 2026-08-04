@@ -11,7 +11,7 @@ const History = ({ history, selectCharacter }: HistoryProps) => (
   <>
     <Title>History</Title>
     {history.map((character, index) => (
-      <Card key={character.id ?? index} marginB="20">
+      <Card key={character.id} marginB="20">
         <CharacterImage src={character.image} />
         <CardBody>
           {character.name}
